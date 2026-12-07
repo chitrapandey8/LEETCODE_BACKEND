@@ -12,12 +12,13 @@ export interface IProblemRepository{
 }
 
 export class ProblemRepository implements IProblemRepository{
+    
     async createProblem(problem: Partial<IProblem>): Promise<IProblem> {
         const newProblem = new Problem(problem);
         return await newProblem.save();
     }
 
-    async getProblemById(id: String): Promise<IProblem | null> {
+    async getProblemById(id: string): Promise<IProblem | null> {
         return await Problem.findById(id);
     }
 
